@@ -1,4 +1,3 @@
-# « Serialize production deploys », dit le cours, qui donne ce réglage de concurrency.
 name: Déploiement
 
 on:
@@ -13,7 +12,8 @@ permissions:
 
 concurrency:
   group: production
-  cancel-in-progress: true
+  cancel-in-progress: false # un déploiement commencé va au bout
+  queue: max # sans elle, une troisième demande annule la deuxième, encore en attente
 
 jobs:
   deployer:
